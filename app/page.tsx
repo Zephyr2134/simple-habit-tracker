@@ -25,7 +25,6 @@ const STEPS = [
   },
 ];
 
-// A small working copy of the real tracker, so visitors can try the loop
 function DemoCard() {
   const [done, setDone] = useState([true, false, false]);
 
@@ -66,7 +65,6 @@ function DemoCard() {
               checked={done[i]}
               onChange={() => setDone((prev) => prev.map((d, j) => (j === i ? !d : d)))}
             />
-            {/* Tall label keeps the tap target thumb-sized */}
             <label
               htmlFor={`demo-${i}`}
               className={`min-w-0 flex-1 cursor-pointer py-3 ${done[i] ? "qb-muted line-through" : ""}`}
@@ -84,7 +82,6 @@ function DemoCard() {
 export default function LandingPage() {
   const [theme, setTheme] = useState<Theme>("dark");
 
-  // Start in the theme the device prefers
   useEffect(() => {
     if (window.matchMedia("(prefers-color-scheme: light)").matches) setTheme("light");
   }, []);
@@ -104,7 +101,6 @@ export default function LandingPage() {
               <span className="sm:hidden">{theme === "dark" ? "Light" : "Dark"}</span>
               <span className="hidden sm:inline">{theme === "dark" ? "Light mode" : "Dark mode"}</span>
             </button>
-            {/* Sign up is the big button in the hero on phones, so only Log in stays in the header */}
             <Link
               href="/signup"
               className="qb-ghost hidden min-h-11 items-center rounded-full px-4 text-sm font-medium sm:inline-flex"

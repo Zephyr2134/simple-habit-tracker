@@ -1,8 +1,15 @@
 @import 'tailwindcss';
 
-/* ---------- Questboard ---------- */
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: #0e1020;
+}
 
-/* Theme tokens */
+body {
+  overscroll-behavior-y: none;
+}
 .qb {
   --bg: #f4f5fb;
   --card: #ffffff;
@@ -27,7 +34,6 @@
   --track: #262a47;
 }
 
-/* Surfaces and text */
 .qb {
   background: var(--bg);
   color: var(--ink);
@@ -48,7 +54,6 @@
   color: var(--gold);
 }
 
-/* XP bar */
 .qb-track {
   background: var(--track);
 }
@@ -63,7 +68,6 @@
   color: var(--gold-ink);
 }
 
-/* Inputs and buttons */
 .qb-input {
   background: var(--bg);
   border: 1px solid var(--line);
@@ -87,7 +91,6 @@
   outline-offset: 2px;
 }
 
-/* Custom checkbox */
 .qb-check {
   appearance: none;
   width: 1.5rem;
@@ -121,7 +124,6 @@
   outline-offset: 2px;
 }
 
-/* "+XP" pop when a quest is completed */
 @keyframes qb-pop {
   0% {
     opacity: 0;
@@ -152,7 +154,6 @@
   }
 }
 
-/* Landing page */
 .qb-rule {
   border-top: 1px solid var(--line);
 }
