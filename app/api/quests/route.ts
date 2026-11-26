@@ -20,7 +20,7 @@ function invalidRequest() {
 export async function GET() {
   const userId = await getUserId();
   if (!userId) return unauthorized();
-  
+
   await sql`
     INSERT INTO questboard_profiles (user_id)
     VALUES (${userId})
