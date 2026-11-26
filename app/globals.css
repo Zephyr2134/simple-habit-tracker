@@ -1,26 +1,158 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ---------- Questboard ---------- */
+
+/* Theme tokens */
+.qb {
+  --bg: #f4f5fb;
+  --card: #ffffff;
+  --ink: #1b1f3b;
+  --muted: #6b7190;
+  --line: #e1e3f0;
+  --teal: #0fa597;
+  --gold: #e09a00;
+  --gold-ink: #2a1d00;
+  --track: #e6e8f3;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.qb[data-theme="dark"] {
+  --bg: #0e1020;
+  --card: #171a30;
+  --ink: #ecedfa;
+  --muted: #9097b8;
+  --line: #262a47;
+  --teal: #3dd6c0;
+  --gold: #f5b83d;
+  --gold-ink: #2a1d00;
+  --track: #262a47;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Surfaces and text */
+.qb {
+  background: var(--bg);
+  color: var(--ink);
+  transition: background 0.25s, color 0.25s;
+}
+
+.qb-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+}
+
+.qb-muted {
+  color: var(--muted);
+}
+
+.qb-gold {
+  color: var(--gold);
+}
+
+/* XP bar */
+.qb-track {
+  background: var(--track);
+}
+
+.qb-fill {
+  background: var(--gold);
+  transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.qb-badge {
+  background: var(--gold);
+  color: var(--gold-ink);
+}
+
+/* Inputs and buttons */
+.qb-input {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.qb-btn {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.qb-ghost {
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.qb-input:focus-visible,
+.qb-btn:focus-visible,
+.qb-ghost:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Custom checkbox */
+.qb-check {
+  appearance: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+  border-radius: 0.5rem;
+  border: 2px solid var(--line);
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
+}
+
+.qb-check:checked {
+  background: var(--teal);
+  border-color: var(--teal);
+  transform: scale(1.08);
+}
+
+.qb-check:checked::after {
+  content: "";
+  width: 0.35rem;
+  height: 0.7rem;
+  border: solid var(--bg);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+
+.qb-check:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* "+XP" pop when a quest is completed */
+@keyframes qb-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.9);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-26px) scale(1.05);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.qb-pop {
+  animation: qb-pop 0.9s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qb-pop {
+    animation: none;
+    opacity: 0;
+  }
+
+  .qb-fill,
+  .qb-check {
+    transition: none;
+  }
+}
+
+/* Landing page */
+.qb-rule {
+  border-top: 1px solid var(--line);
 }

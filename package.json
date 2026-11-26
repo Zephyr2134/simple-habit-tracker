@@ -6,11 +6,20 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "db:migrate": "node scripts/migrate.mjs"
   },
   "dependencies": {
+    "2": "^3.0.0",
+    "@neon/auth": "^0.8.2",
+    "@neon/config": "^1.14.8",
+    "@neon/env": "^2.1.11",
+    "@neondatabase/serverless": "^1.2.1",
+    "chart.js": "^4.6.2",
     "next": "16.4.6",
     "react": "19.3.0",
+    "react-chart": "^0.0.1",
+    "react-chartjs-2": "^5.3.1",
     "react-dom": "19.3.0"
   },
   "devDependencies": {

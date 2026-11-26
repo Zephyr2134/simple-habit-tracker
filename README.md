@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Questboard
 
-## Getting Started
+Questboard is a Next.js habit tracker with Neon Managed Auth and Postgres. Users sign up or log in with email and password, then manage per-user daily and weekly quests.
 
-First, run the development server:
+## Neon setup
+
+The project is linked to the `production` branch. To set up Neon in a fresh checkout:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm i -g neon@latest
+neon init -y --org-id org-quiet-queen-18120166 --project-id snowy-cloud-67971922 --branch production --services postgres,auth
+neon deploy
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Neon writes the database and Auth URLs to `.env.local` (or `.env` if present). The Next.js Auth server also needs a private cookie secret. Generate one with:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+node -e "process.stdout.write(require('node:crypto').randomBytes(32).toString('base64'))"
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Add the result as `NEON_AUTH_COOKIE_SECRET` in the same local environment file. Do not commit environment files.
 
-## Learn More
+Apply the app's Postgres schema with the direct connection:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run db:migrate
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Run the app locally with `npm run dev`. `npm run build` creates the production build, and `npm start` serves it.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## App routes
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `/signup` and `/login` use Neon Managed Auth.
+- `/questboard` is protected and stores each user's quests in Postgres.
+- `/api/quests` checks the current Auth session for every read and mutation.
